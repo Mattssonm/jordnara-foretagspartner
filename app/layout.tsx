@@ -1,43 +1,26 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { DM_Sans, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { Footer, Header } from '@/components/site'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const sans = DM_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const serif = Playfair_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Jordnära Företagspartner | Trygg partner för småföretagare',
-  description: 'Vi hjälper småföretagare med 1–5 anställda att få bättre kontroll över företaget, ekonomin och vardagen. Bokföring, rådgivning, coaching och hemsidor.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  metadataBase: new URL('https://www.jordnaraforetagspartner.se'),
+  title: { default: 'Jordnära Företagspartner', template: '%s | Jordnära Företagspartner' },
+  description: 'Personlig redovisning och företagsrådgivning för småföretagare som vill driva ett lönsamt företag och ha en hållbar vardag.',
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sv" className="bg-background">
-      <body className="font-sans antialiased">
-        {children}
+    <html lang="sv" className={`${sans.variable} ${serif.variable}`}>
+      <body>
+        <a className="skip-link" href="#innehall">Till innehållet</a>
+        <Header />
+        <main id="innehall">{children}</main>
+        <Footer />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

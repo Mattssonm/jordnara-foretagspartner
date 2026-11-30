@@ -27,7 +27,10 @@ export default function About() {
         </article>
         <article className="portrait">
           <Image src="/images/jan-erik-mattsson.png" alt="Jan-Erik Mattsson" width={1254} height={1254} />
-          <div><h3>Jan-Erik Mattsson</h3></div>
+          <div>
+            <h3>Jan-Erik Mattsson</h3>
+            <p>Jan-Erik har 20 års erfarenhet av skatt och redovisning. Han hjälper företagare med allt från NE-bilagor för skogs- och jordbruk till komplexa skattefrågor i aktiebolag.</p>
+          </div>
         </article>
       </div>
     </section>

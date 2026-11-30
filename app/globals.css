@@ -48,12 +48,11 @@ p + .button, p + .text-link { margin-top: 1.45rem; }
 .header-inner nav .nav-book { border: 1px solid #a4aca0; border-radius: 999px; padding: .45rem .95rem; }
 
 .home-hero, .book-hero { background: var(--green); color: var(--paper); }
-.hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.75rem, 6vw, 5.75rem); }
+.hero-inner { padding-block: clamp(2.75rem, 6vw, 5.75rem); }
+.hero-copy { max-width: 63rem; }
 .hero-copy h1 { font-size: clamp(2.65rem, 5.6vw, 5.2rem); }
 .hero-copy em { color: #e0bb82; font-weight: inherit; }
 .actions { margin-top: 1.7rem; display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.5rem; }
-.hero-visual { min-height: 21rem; aspect-ratio: 4 / 5; position: relative; overflow: hidden; border-radius: 48% 48% .4rem .4rem / 38% 38% .4rem .4rem; }
-.hero-visual img { object-fit: cover; }
 .home-note { background: var(--sage); }
 .service-grid, .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
 .service-card { background: var(--white); border: 1px solid var(--border); border-radius: .85rem; padding: clamp(1.5rem, 4vw, 3rem); }
@@ -88,8 +87,7 @@ p + .button, p + .text-link { margin-top: 1.45rem; }
   .header-inner { flex-direction: column; align-items: flex-start; padding-block: .9rem; gap: .7rem; }
   .header-inner nav { font-size: .9rem; }
   .header-inner nav a { min-height: 40px; display: inline-flex; align-items: center; }
-  .hero-grid, .split, .steps { grid-template-columns: 1fr; }
-  .hero-visual { min-height: 0; aspect-ratio: 7 / 5; }
+  .split, .steps { grid-template-columns: 1fr; }
   .booking-inner { align-items: flex-start; flex-direction: column; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-inner address { grid-column: 1 / -1; justify-self: start; }

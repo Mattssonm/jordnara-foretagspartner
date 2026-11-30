@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Compass, ReceiptText } from 'lucide-react'
 import { BookCall } from '@/components/site'
@@ -6,7 +5,7 @@ import { BookCall } from '@/components/site'
 export default function Home() {
   return <>
     <section className="home-hero">
-      <div className="wrap hero-grid">
+      <div className="wrap hero-inner">
         <div className="hero-copy">
           <p className="eyebrow">Redovisning och utveckling för småföretagare</p>
           <h1>En partner för ett lönsamt företag <em>och en hållbar vardag.</em></h1>
@@ -15,9 +14,6 @@ export default function Home() {
             <BookCall light />
             <Link className="text-link" href="/tjanster">Se våra tjänster <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-        </div>
-        <div className="hero-visual">
-          <Image src="/images/hero-nature.png" alt="" fill sizes="(max-width: 760px) 100vw, 42vw" preload />
         </div>
       </div>
     </section>

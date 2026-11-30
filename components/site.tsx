@@ -12,7 +12,7 @@ const navigation = [
   ['Tjänster', '/tjanster'],
   ['Om oss', '/om-oss'],
   ['Kontakt', '/kontakt'],
-  ['Boken', '/boken'],
+  ['Bok', '/boken'],
 ]
 
 export function BookCall({ light = false }: { light?: boolean }) {

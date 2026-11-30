@@ -40,8 +40,8 @@ export default function Services() {
             <BookCall />
           </div>
           <div className="service-card">
-            <h3>1 500 kr per månad</h3>
-            <p>Exklusive moms. Minst sex månaders samarbete, därefter en månads uppsägningstid.</p>
+            <h3>Vad vi kan jobba med</h3>
+            <p>Minst sex månaders samarbete, därefter en månads uppsägningstid.</p>
             <p>Ni kan jobba med prissättning, försäljning, administration och arbetssätt, med plats för frågor om hur du vill ha det i vardagen som företagare.</p>
           </div>
         </div>

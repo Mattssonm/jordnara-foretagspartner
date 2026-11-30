@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Script from 'next/script'
 
 export const metadata: Metadata = {
@@ -26,9 +27,9 @@ export default function Newsletter() {
           </noscript>
           <p className="mt-4 text-sm">
             Läs hur dina uppgifter hanteras i{' '}
-            <a className="underline underline-offset-4" href="https://www.dothingsyourway.com/integritetspolicy">
-              Do Things Your Ways integritetspolicy
-            </a>.
+            <Link className="underline underline-offset-4" href="/integritetspolicy">
+              Jordnära Företagspartners integritetspolicy
+            </Link>.
           </p>
         </div>
       </section>

@@ -1,0 +1,98 @@
+.section {
+  background: var(--sage);
+}
+
+.card {
+  max-width: 45rem;
+  text-align: center;
+}
+
+.card h1 {
+  font-size: clamp(2rem, 5vw, 3.65rem);
+}
+
+.card h1 em {
+  color: var(--green);
+  font-weight: inherit;
+}
+
+.illustration {
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto 1.4rem;
+  max-width: 35rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.illustration figcaption {
+  padding: 1rem 1rem 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.1rem, 3vw, 1.55rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Show the original illustration without the typography baked into the image. */
+.illustration img {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: center 68%;
+}
+
+.description {
+  max-width: 33rem;
+  margin-inline: auto;
+}
+
+.form {
+  margin-top: 1.4rem;
+}
+
+/* Match the embedded form to the site without changing its settings in MailerLite. */
+.form :global(#mlb2-11976526.ml-form-embedContainer .ml-form-embedWrapper) {
+  background: transparent !important;
+}
+
+.form :global(#mlb2-11976526.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody),
+.form :global(#mlb2-11976526.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody) {
+  padding: 0;
+}
+
+.form :global(#mlb2-11976526.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input.form-control) {
+  border-color: var(--border);
+  border-radius: .5rem !important;
+  color: var(--ink) !important;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1rem !important;
+  min-height: 48px;
+}
+
+.form :global(#mlb2-11976526.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button) {
+  min-height: 48px;
+  background: var(--green) !important;
+  border-radius: 999px !important;
+  color: var(--white) !important;
+  font-family: var(--font-body), sans-serif !important;
+}
+
+.form :global(#mlb2-11976526.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button:hover) {
+  background: var(--ink) !important;
+}
+
+.form :global(#mlb2-11976526.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent) :is(h4, p) {
+  color: var(--ink) !important;
+  font-family: var(--font-body), sans-serif !important;
+  text-align: center;
+}
+
+.privacy {
+  margin-top: .75rem;
+  font-size: .875rem;
+}
+
+.privacy a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

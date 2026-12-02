@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Script from 'next/script'
+import SignupForm from './signup-form'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default function AttgoraPage() {
             Få en kopia av min Notion Template, som jag själv använder för att vara den mest
             pålitliga och strukturerade personen jag känner.
           </p>
-          <div className={`ml-embedded ${styles.form}`} data-form="XvI33q" />
+          <SignupForm />
           <noscript>
             <p>
               <a className="text-link" href="https://connect.mailerlite.com/forms/303786/112009736659928112/share">
@@ -45,7 +45,6 @@ export default function AttgoraPage() {
           </p>
         </div>
       </section>
-      <Script src="https://assets.mailerlite.com/js/universal.js#account=303786" strategy="afterInteractive" />
     </>
   )
 }

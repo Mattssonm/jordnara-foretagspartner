@@ -16,6 +16,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="sv" className={`${sans.variable} ${serif.variable}`}>
+      <head>
+        <meta name="business-profile-verification" content="kSV2MKJnkD4okI0Ee0uf0qpE5C3ATeaVeP4i17oOziU" />
+      </head>
       <body>
         <a className="skip-link" href="#innehall">Till innehållet</a>
         <Header />

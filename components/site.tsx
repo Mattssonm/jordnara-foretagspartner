@@ -12,7 +12,7 @@ const navigation = [
   ['Tjänster', '/tjanster'],
   ['Om oss', '/om-oss'],
   ['Kontakt', '/kontakt'],
-  ['Bok', '/boken'],
+  ['Bok', '/bok'],
 ]
 
 export function BookCall({ light = false }: { light?: boolean }) {
@@ -28,7 +28,7 @@ export function Header() {
         <Image src="/images/jordnara-liggande.png" alt="" width={250} height={56} preload />
       </Link>
       <nav aria-label="Huvudmeny">
-        {navigation.map(([label, href]) => <Link className={href === '/boken' ? 'nav-book' : undefined} key={href} href={href}>{label}</Link>)}
+        {navigation.map(([label, href]) => <Link className={href === '/bok' ? 'nav-book' : undefined} key={href} href={href}>{label}</Link>)}
       </nav>
     </div>
   </header>

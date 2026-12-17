@@ -99,3 +99,56 @@ p + .button, p + .text-link { margin-top: 1.45rem; }
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+
+/* Kort, personlig boklandningssida – avgränsad från webbplatsens övriga tema. */
+.short-book { --book-paper: #EFF0E9; --book-ink: #172D36; --book-orange: #B84D2E; --book-dark-orange: #8F3D24; color: var(--book-ink); background: var(--book-paper); }
+.short-book h1, .short-book h2, .short-book h3 { color: inherit; }
+.short-book h1 { font-size: clamp(2.35rem, 4.65vw, 4.5rem); line-height: 1.12; letter-spacing: -.035em; }
+.short-book h2 { font-size: clamp(2rem, 3.2vw, 3.1rem); max-width: 800px; }
+.short-book h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+.short-book-hero { background: var(--book-ink); color: var(--book-paper); }
+.short-book-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .75fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3.75rem, 7vw, 6rem); }
+.short-book-eyebrow, .short-book-kicker { font-size: .79rem; letter-spacing: .12em; font-weight: 800; text-transform: uppercase; margin-bottom: 1.15rem; }
+.short-book-eyebrow { color: #ecc4b3; }
+.short-book-kicker { color: var(--book-dark-orange); }
+.short-book-lead { font-size: clamp(1.07rem, 1.5vw, 1.3rem); max-width: 650px; margin-block: 1.5rem 1.7rem; }
+.short-book-cta { display: inline-flex; gap: .75rem; align-items: center; justify-content: center; padding: 1rem 1.5rem; border-radius: .6rem; color: #fff; background: var(--book-orange); font-weight: 800; margin-top: 1.2rem; transition: background .2s; text-align: center; }
+.short-book-cta:hover { background: var(--book-dark-orange); }
+.short-book-minor { color: #d7dddc; font-size: .9rem; margin-top: .9rem; }
+.short-book-cover { display: flex; justify-content: center; }
+.short-book-cover img { width: 100%; max-width: 440px; height: auto; filter: drop-shadow(0 22px 30px rgba(0,0,0,.2)); }
+.short-book-section { padding-block: clamp(3.25rem, 6vw, 5.75rem); }
+.short-book-section > p:not(.short-book-kicker), .short-book-audience p { font-size: 1.085rem; max-width: 760px; }
+.short-book-intro { max-width: 970px; }
+.short-book-tinted { background: #e4e9e4; }
+.short-book-learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.05rem 2rem; margin-top: 2rem; }
+.short-book-learning { display: flex; gap: .8rem; align-items: flex-start; }
+.short-book-learning svg { color: var(--book-dark-orange); flex-shrink: 0; margin-top: .25rem; }
+.short-book-learning p { margin: 0; }
+.short-book-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.2rem; }
+.short-book-steps article { border: 1px solid #cbd4ce; border-radius: .75rem; padding: 1.6rem; background: #fffdf9; }
+.short-book-steps article > span { display: block; color: var(--book-dark-orange); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .055em; margin-bottom: 1rem; }
+.short-book-steps h3 { margin-bottom: .75rem; }
+.short-book-exercises { margin-top: 1.7rem; font-weight: 600; }
+.short-book-audience { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.short-book-offer { text-align: center; }
+.short-book-offer h2, .short-book-offer > p { margin-inline: auto; }
+.short-book-price { font-weight: 800; font-size: 2.2rem !important; margin-top: 1.65rem; }
+.short-book-price span { font-size: 1rem; font-weight: 500; }
+.short-book-checkout { background: var(--book-paper); padding-block: 4.5rem 5rem; scroll-margin-top: 1.5rem; }
+.short-book-checkout-inner { max-width: 790px; text-align: center; }
+.short-book-checkout-inner > p { max-width: 600px; margin-inline: auto; }
+.short-book-checkout-inner h2 { margin-inline: auto; }
+.short-book-checkout-frame { background: #fff; border: 1px solid #d5dad6; padding: clamp(1rem, 3vw, 2rem); margin-block: 2rem; border-radius: 1rem; min-height: 200px; box-shadow: 0 8px 30px rgba(23,45,54,.08); }
+.short-book-assurances { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; justify-content: center; font-size: .9rem; }
+.short-book-assurances span { display: inline-flex; align-items: center; gap: .35rem; }
+.short-book-guarantee { margin-top: 2rem; font-size: .96rem; }
+@media (max-width: 760px) {
+  .short-book-hero-grid, .short-book-learning-grid, .short-book-steps, .short-book-audience { grid-template-columns: 1fr; }
+  .short-book-hero-grid { gap: 1.5rem; }
+  .short-book-cover img { max-width: 320px; }
+  .short-book-audience { gap: 1rem; }
+  .short-book-cta { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .short-book-cta { transition: none; } }

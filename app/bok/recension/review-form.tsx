@@ -87,7 +87,7 @@ export function ReviewForm() {
       <div className="book-review-consent">
         <label><input type="checkbox" name="publishConsent" value="yes" /> Jag godkänner att min recension, mitt namn och eventuellt företagsnamn och foto får publiceras på webbplatsen, säljsidor och i marknadsföring. Jag kan när som helst återkalla mitt godkännande genom att kontakta Markus.</label>
       </div>
-      <p className="book-review-privacy">Du får gärna skicka en recension även om du inte vill att den publiceras. Jag behandlar uppgifterna för att ta emot din feedback. Läs mer i <Link href="/integritetspolicy">integritetspolicyn</Link>.</p>
+      <p className="book-review-privacy">Du får gärna skicka en recension även om du inte vill att den publiceras. Uppgifterna skickas via en mejltjänst till Jordnära Företagspartners inbox för att ta emot och följa upp din feedback. Undvik att skriva känsliga personuppgifter, till exempel om din hälsa. Läs mer i <Link href="/integritetspolicy">integritetspolicyn</Link>.</p>
       <div className="book-review-honeypot" aria-hidden="true"><label htmlFor="review-website">Webbplats</label><input id="review-website" type="text" name="website" tabIndex={-1} autoComplete="off" /></div>
       {error && <p className="book-review-error" role="alert">{error}</p>}
       <button className="book-review-submit" disabled={state === 'sending' || Boolean(photo && photo.size > 3 * 1024 * 1024)} type="submit">{state === 'sending' ? 'Skickar...' : 'Skicka min recension'}</button>

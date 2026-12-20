@@ -96,11 +96,23 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10000),
       cache: 'no-store',
     })
-    if (!response.ok) return fail('Recensionen kunde inte skickas just nu. Försök igen senare.', 502)
+    if (!response.ok) {
+      // Only log status and a coarse provider category; never log review data or credentials.
+      const error = await response.json().catch(() => ({}))
+      const message = typeof error.message === 'string' ? error.message.toLowerCase() : ''
+      const category = message.includes('not verified') || message.includes('verify your domain') ? 'domain_not_verified'
+        : message.includes('api key') ? 'api_key'
+        : message.includes('testing emails') ? 'test_recipient_restriction'
+        : response.status === 401 || response.status === 403 ? 'authorization'
+        : response.status === 429 ? 'rate_limit' : 'provider_rejection'
+      console.error('Book review email failed', { status: response.status, category })
+      return fail('Recensionen kunde inte skickas just nu. Försök igen senare.', 502)
+    }
     const result = await response.json()
     if (typeof result.id !== 'string') return fail('Recensionen kunde inte skickas just nu. Försök igen senare.', 502)
     return NextResponse.json({ ok: true })
   } catch {
+    console.error('Book review email failed: network or invalid response')
     return fail('Recensionen kunde inte skickas just nu. Försök igen senare.', 502)
   }
 }

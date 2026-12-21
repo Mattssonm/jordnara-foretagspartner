@@ -54,8 +54,8 @@ export function ReviewForm() {
           ))}
         </div>
       </fieldset>
-      <label htmlFor="review-text">Vad tyckte du om boken? <span aria-hidden="true">*</span></label>
-      <textarea id="review-text" name="review" required minLength={15} maxLength={3000} rows={6} placeholder="Det som framför allt fastnade hos mig var..." />
+      <label htmlFor="review-text">Vad vill du berätta för andra om boken? <span aria-hidden="true">*</span></label>
+      <textarea id="review-text" name="review" required minLength={15} maxLength={3000} rows={6} placeholder="Det jag uppskattade mest med boken var..." />
       <div className="book-review-two-cols">
         <div>
           <label htmlFor="review-name">Ditt namn <span aria-hidden="true">*</span></label>
@@ -85,13 +85,13 @@ export function ReviewForm() {
         </div>
       </div>
       <div className="book-review-consent">
-        <label><input type="checkbox" name="publishConsent" value="yes" /> Jag godkänner att min recension, mitt namn och eventuellt företagsnamn och foto får publiceras på webbplatsen, säljsidor och i marknadsföring. Jag kan när som helst återkalla mitt godkännande genom att kontakta Markus.</label>
+        <label><input type="checkbox" name="publishConsent" value="yes" /> Jag godkänner att min recension, mitt namn och eventuellt företagsnamn och foto får publiceras på webbplatsen, säljsidor och i marknadsföring. Jag kan när som helst återkalla mitt godkännande genom att mejla <a href="mailto:markus@jordnaraforetagspartner.se">markus@jordnaraforetagspartner.se</a>.</label>
       </div>
-      <p className="book-review-privacy">Du får gärna skicka en recension även om du inte vill att den publiceras. Uppgifterna skickas via en mejltjänst till Jordnära Företagspartners inbox för att ta emot och följa upp din feedback. Undvik att skriva känsliga personuppgifter, till exempel om din hälsa. Läs mer i <Link href="/integritetspolicy">integritetspolicyn</Link>.</p>
+      <p className="book-review-privacy">Du får gärna skicka en recension även om du inte vill att den publiceras. Uppgifterna skickas via en mejltjänst till Jordnära Företagspartners inbox för att ta emot recensionen och, om du godkänner det, använda den i marknadsföringen. Undvik att skriva känsliga personuppgifter, till exempel om din hälsa. Läs mer i <Link href="/integritetspolicy">integritetspolicyn</Link>.</p>
       <div className="book-review-honeypot" aria-hidden="true"><label htmlFor="review-website">Webbplats</label><input id="review-website" type="text" name="website" tabIndex={-1} autoComplete="off" /></div>
       {error && <p className="book-review-error" role="alert">{error}</p>}
       <button className="book-review-submit" disabled={state === 'sending' || Boolean(photo && photo.size > 3 * 1024 * 1024)} type="submit">{state === 'sending' ? 'Skickar...' : 'Skicka min recension'}</button>
-      <p className="book-review-footnote">Tack för att du hjälper mig att göra nästa upplaga ännu bättre. /Markus</p>
+      <p className="book-review-footnote">Stort tack för att du hjälper fler företagare att hitta boken! /Markus</p>
     </form>
   )
 }

@@ -11,6 +11,17 @@ export function ReviewForm() {
   const [state, setState] = useState<FormState>('idle')
   const [error, setError] = useState('')
   const [photo, setPhoto] = useState<File | null>(null)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
+  const bookUrl = 'https://www.jordnaraforetagspartner.se/bok'
+
+  async function copyBookLink() {
+    try {
+      await navigator.clipboard.writeText(bookUrl)
+      setCopyStatus('copied')
+    } catch {
+      setCopyStatus('error')
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -38,7 +49,12 @@ export function ReviewForm() {
       <CheckCircle2 size={40} aria-hidden="true" />
       <h3>Stort tack för att du delade med dig!</h3>
       <p>Jag uppskattar verkligen att du tog dig tid att berätta vad du tycker. Din recension granskas innan något eventuellt publiceras.</p>
-      <Link href="/bok">Tillbaka till boken</Link>
+      <p>Har du någon i din närhet som du tror skulle ha nytta av boken? Skicka gärna länken till dem. Ibland kan ett enkelt boktips göra större skillnad än man tror.</p>
+      <p><Link href={bookUrl} style={{ overflowWrap: 'anywhere' }}>{bookUrl}</Link></p>
+      <div style={{ marginTop: '1rem' }}>
+        <button type="button" className="book-review-submit" onClick={copyBookLink}>{copyStatus === 'copied' ? 'Länken är kopierad!' : 'Kopiera länken'}</button>
+      </div>
+      {copyStatus === 'error' && <p role="status">Markera och kopiera länken ovan manuellt.</p>}
     </div>
   )
 
